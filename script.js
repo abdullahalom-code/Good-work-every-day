@@ -1,34 +1,35 @@
-// ==================================
-// ABDULLAH ALOM COIN REWARD SYSTEM
-// ==================================
+"use strict";
 
-// LOAD SAVED DATA
+// =====================================
+// ABDULLAH ALOM - REWARD SYSTEM
+// =====================================
 
-let coins = Number(localStorage.getItem("abdullahCoins")) || 0;
+const STORAGE_COINS = "abdullahCoins";
+const STORAGE_HISTORY = "abdullahHistory";
+
+let coins = Number(localStorage.getItem(STORAGE_COINS)) || 0;
 
 let historyList = [];
 
 try {
     historyList = JSON.parse(
-        localStorage.getItem("abdullahHistory")
+        localStorage.getItem(STORAGE_HISTORY)
     ) || [];
 } catch {
     historyList = [];
 }
 
 
-// ==================================
+// =====================================
 // GOOD ACTIVITIES
-// ==================================
+// =====================================
 
 const goodActivities = [
-
     "Perform Fajr Prayer",
     "Perform Dhuhr Prayer",
     "Perform Asr Prayer",
     "Perform Maghrib Prayer",
     "Perform Isha Prayer",
-
     "Read the Holy Quran",
     "Give Salam to Others",
     "Greet Your Parents with Salam",
@@ -49,22 +50,19 @@ const goodActivities = [
     "Study on Time",
     "Be Kind to Everyone",
     "Perform Sunnah Prayers"
-
 ];
 
 
-// ==================================
+// =====================================
 // BAD ACTIVITIES
-// ==================================
+// =====================================
 
 const badActivities = [
-
     "Miss Fajr Prayer",
     "Miss Dhuhr Prayer",
     "Miss Asr Prayer",
     "Miss Maghrib Prayer",
     "Miss Isha Prayer",
-
     "Do Not Read the Holy Quran",
     "Do Not Give Salam",
     "Do Not Greet Your Parents",
@@ -85,23 +83,52 @@ const badActivities = [
     "Play During Study Time",
     "Be Unkind to Others",
     "Skip Sunnah Prayers"
-
 ];
 
 
-// ==================================
+// =====================================
+// HELPER FUNCTIONS
+// =====================================
+
+function todayKey() {
+    const d = new Date();
+
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function saveData() {
+    localStorage.setItem(STORAGE_COINS, String(coins));
+    localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyList));
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2200);
+}
+
+
+// =====================================
 // COIN SOUND
-// ==================================
+// =====================================
 
-let audioContext;
+let audioContext = null;
 
-function playCoinSound(type) {
-
+function playSound(type) {
     try {
-
         audioContext = audioContext ||
-            new (window.AudioContext ||
-            window.webkitAudioContext)();
+            new (window.AudioContext || window.webkitAudioContext)();
 
         if (audioContext.state === "suspended") {
             audioContext.resume();
@@ -115,34 +142,21 @@ function playCoinSound(type) {
 
         const now = audioContext.currentTime;
 
+        oscillator.type = "sine";
+
         if (type === "good") {
-
-            // Beautiful coin sound
-
-            oscillator.type = "sine";
-
-            oscillator.frequency.setValueAtTime(1000, now);
-
+            oscillator.frequency.setValueAtTime(950, now);
             oscillator.frequency.exponentialRampToValueAtTime(
-                1600, now + 0.12
+                1550, now + 0.12
             );
-
         } else {
-
-            // Low coin deduction sound
-
-            oscillator.type = "sine";
-
-            oscillator.frequency.setValueAtTime(450, now);
-
+            oscillator.frequency.setValueAtTime(420, now);
             oscillator.frequency.exponentialRampToValueAtTime(
-                250, now + 0.18
+                230, now + 0.18
             );
-
         }
 
-        gain.gain.setValueAtTime(0.2, now);
-
+        gain.gain.setValueAtTime(0.18, now);
         gain.gain.exponentialRampToValueAtTime(
             0.001, now + 0.3
         );
@@ -153,111 +167,143 @@ function playCoinSound(type) {
     } catch (error) {
         console.log("Sound unavailable", error);
     }
-
 }
 
 
-// ==================================
-// SAVE COINS
-// ==================================
+// =====================================
+// UPDATE COIN BALANCE
+// =====================================
 
 function updateCoins() {
-
-    document.getElementById("coins").textContent = coins;
-
-    localStorage.setItem("abdullahCoins", coins);
-
+    document.getElementById("coins").textContent =
+        coins.toLocaleString("en-US");
 }
 
 
-// ==================================
-// SAVE HISTORY
-// ==================================
+// =====================================
+// ADD HISTORY
+// =====================================
 
-function saveHistory() {
+function addHistory(amount, activity, type) {
 
-    localStorage.setItem(
-        "abdullahHistory",
-        JSON.stringify(historyList)
-    );
+    historyList.unshift({
+        amount,
+        activity,
+        type,
+        date: new Date().toISOString()
+    });
 
+    historyList = historyList.slice(0, 100);
+
+    saveData();
     renderHistory();
-
+    updateStats();
 }
 
 
-// ==================================
+// =====================================
 // ADD COINS
-// ==================================
+// =====================================
 
 function addCoins(activity) {
 
     coins += 5;
 
+    saveData();
     updateCoins();
 
-    playCoinSound("good");
+    playSound("good");
 
     addHistory("+5", activity, "positive");
+
+    showToast("🎉 Great Job! +5 Coins Earned!");
 
 }
 
 
-// ==================================
+// =====================================
 // REMOVE COINS
-// ==================================
+// =====================================
 
 function removeCoins(activity) {
 
     if (coins < 2) {
-
-        alert("Not enough coins!");
-
+        showToast("Not enough coins!");
         return;
-
     }
 
     coins -= 2;
 
+    saveData();
     updateCoins();
 
-    playCoinSound("bad");
+    playSound("bad");
 
     addHistory("-2", activity, "negative");
 
+    showToast("⚠️ -2 Coins Deducted");
+
 }
 
 
-// ==================================
-// ADD ACTIVITY HISTORY
-// ==================================
+// =====================================
+// DAILY STATISTICS
+// =====================================
 
-function addHistory(amount, activity, type) {
+function updateStats() {
 
-    historyList.unshift({
+    const today = todayKey();
 
-        amount: amount,
-
-        activity: activity,
-
-        type: type,
-
-        date: new Date().toLocaleString()
-
+    const todayHistory = historyList.filter(item => {
+        return item.date &&
+            item.date.slice(0, 10) === today;
     });
 
-    // Keep latest 100 records
+    const goodCount = todayHistory.filter(
+        item => item.type === "positive"
+    ).length;
 
-    historyList = historyList.slice(0, 100);
+    const badCount = todayHistory.filter(
+        item => item.type === "negative"
+    ).length;
 
-    saveHistory();
+    const todayCoins = todayHistory.reduce(
+        (sum, item) => sum + Number(item.amount),
+        0
+    );
+
+    document.getElementById("goodCount").textContent = goodCount;
+
+    document.getElementById("badCount").textContent = badCount;
+
+    document.getElementById("todayCoins").textContent =
+        todayCoins > 0 ? "+" + todayCoins :
+        String(todayCoins);
+
+    // Daily target: 10 good deeds
+
+    const target = 10;
+
+    const percentage = Math.min(
+        100,
+        Math.round((goodCount / target) * 100)
+    );
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+    document.getElementById("progressPercent").textContent =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        `${goodCount} good deeds completed`;
 
 }
 
 
-// ==================================
-// SHOW ACTIVITY HISTORY
-// ==================================
+// =====================================
+// RENDER ACTIVITY HISTORY
+// =====================================
 
 function renderHistory() {
 
@@ -269,24 +315,47 @@ function renderHistory() {
 
         const empty = document.createElement("p");
 
-        empty.textContent = "No activities yet.";
+        empty.textContent = "No activities yet. Start your journey! 🌟";
+
+        empty.style.cssText =
+            "text-align:center;padding:20px;color:#8993a8;font-size:12px;";
 
         historyDiv.appendChild(empty);
 
         return;
-
     }
 
-    historyList.forEach(item => {
+    historyList.slice(0, 10).forEach(item => {
 
         const row = document.createElement("div");
 
         row.className = "history-item " + item.type;
 
-        row.textContent =
-            item.amount + " Coins — " +
-            item.activity + " | " +
-            item.date;
+        const symbol = document.createElement("span");
+
+        symbol.className = "history-symbol";
+
+        symbol.textContent =
+            item.type === "positive" ? "🪙" : "⚠️";
+
+        const content = document.createElement("div");
+
+        const title = document.createElement("div");
+
+        title.textContent =
+            `${item.amount} Coins — ${item.activity}`;
+
+        const date = document.createElement("small");
+
+        const parsedDate = new Date(item.date);
+
+        date.textContent = isNaN(parsedDate.getTime())
+            ? "Previous activity"
+            : parsedDate.toLocaleString();
+
+        content.append(title, date);
+
+        row.append(symbol, content);
 
         historyDiv.appendChild(row);
 
@@ -295,78 +364,58 @@ function renderHistory() {
 }
 
 
-// ==================================
-// DISPLAY TASKS
-// ==================================
+// =====================================
+// RENDER ACTIVITY BUTTONS
+// =====================================
 
 function renderTasks() {
 
     const goodDiv = document.getElementById("goodTasks");
-
     const badDiv = document.getElementById("badTasks");
 
+    goodDiv.replaceChildren();
+    badDiv.replaceChildren();
 
     goodActivities.forEach(activity => {
 
         const task = document.createElement("div");
-
         task.className = "task";
 
         const name = document.createElement("span");
-
         name.className = "task-name";
-
         name.textContent = "🌟 " + activity;
 
-
         const button = document.createElement("button");
-
         button.className = "good-btn";
-
         button.textContent = "+5 Coins";
 
         button.addEventListener("click", () => {
-
             addCoins(activity);
-
         });
 
-
         task.append(name, button);
-
         goodDiv.appendChild(task);
 
     });
 
-
     badActivities.forEach(activity => {
 
         const task = document.createElement("div");
-
         task.className = "task";
 
         const name = document.createElement("span");
-
         name.className = "task-name";
-
         name.textContent = "⚠️ " + activity;
 
-
         const button = document.createElement("button");
-
         button.className = "bad-btn";
-
         button.textContent = "-2 Coins";
 
         button.addEventListener("click", () => {
-
             removeCoins(activity);
-
         });
 
-
         task.append(name, button);
-
         badDiv.appendChild(task);
 
     });
@@ -374,9 +423,9 @@ function renderTasks() {
 }
 
 
-// ==================================
-// RESET ALL COINS
-// ==================================
+// =====================================
+// RESET COINS AND HISTORY
+// =====================================
 
 document.getElementById("resetButton")
     .addEventListener("click", () => {
@@ -385,27 +434,30 @@ document.getElementById("resetButton")
             "Are you sure you want to reset all coins and history?"
         );
 
-        if (confirmReset) {
+        if (!confirmReset) return;
 
-            coins = 0;
+        coins = 0;
+        historyList = [];
 
-            historyList = [];
+        saveData();
 
-            updateCoins();
+        updateCoins();
+        renderHistory();
+        updateStats();
 
-            saveHistory();
-
-        }
+        showToast("All coins and history reset!");
 
     });
 
 
-// ==================================
+// =====================================
 // START WEBSITE
-// ==================================
+// =====================================
 
 renderTasks();
 
 updateCoins();
 
 renderHistory();
+
+updateStats();
