@@ -1,124 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Coin Reward System</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172d">
+  <title>My Reward World | Abdullah & Redwana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<header class="header">
-    <div class="header-content">
-        <div class="star">🌟</div>
-        <h1>Coin Reward System</h1>
-        <p>Good Habits • Great Rewards</p>
-
-        <img id="profilePhoto"
-             src="images/abdullah.jpg"
-             alt="Profile Photo"
-             class="profile-photo"
-             onerror="this.style.display='none'">
-
-        <h2 id="profileName">Abdullah Alom</h2>
-        <p class="subtitle">My Good Habits & Daily Activities</p>
+<div class="app">
+  <header class="hero">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark"><i class="fa-solid fa-star"></i></span> MY REWARD WORLD</div>
+      <span class="live"><i></i> DAILY TRACKER</span>
     </div>
-</header>
+    <div class="hero-copy">
+      <span class="eyebrow">A LITTLE PROGRESS EVERY DAY</span>
+      <h1>Good Habits.<br><span>Great Rewards.</span></h1>
+      <p>Celebrate every good deed and keep growing together.</p>
+    </div>
+    <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+  </header>
 
-<main class="container">
-
-    <!-- PROFILE SELECTOR -->
-
-    <section class="profile-section">
-        <h3>👥 Select Your Profile</h3>
-
-        <div class="profile-buttons">
-
-            <button class="profile-btn active"
-                    data-person="abdullah">
-                👦 Abdullah Alom
-            </button>
-
-            <button class="profile-btn"
-                    data-person="redwana">
-                👧 Redwana
-            </button>
-
-        </div>
+  <main class="main">
+    <section class="choose-section">
+      <div class="section-title">
+        <div><span class="eyebrow dark">YOUR REWARD SPACE</span><h2>Choose a Champion</h2></div>
+        <span class="tiny-label">2 PROFILES</span>
+      </div>
+      <div class="profiles">
+        <button class="profile-card active" data-profile="abdullah" type="button">
+          <span class="profile-image"><img src="abdullah.jpg" alt="Abdullah Alom"><span class="online-dot"></span></span>
+          <span class="profile-info"><strong>Abdullah Alom</strong><small>Little Champion</small></span>
+          <span class="profile-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+        <button class="profile-card" data-profile="redwana" type="button">
+          <span class="profile-image"><img src="redwana.jpg" alt="Redwana"><span class="online-dot"></span></span>
+          <span class="profile-info"><strong>Redwana</strong><small>Little Champion</small></span>
+          <span class="profile-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+      </div>
     </section>
 
-    <!-- COIN BALANCE -->
-
-    <section class="coin-container">
-
-        <div class="coin-icon">🪙</div>
-
-        <p>Total Coins</p>
-
-        <div id="coins">0</div>
-
-        <small id="coinMessage">Keep doing good things!</small>
-
+    <section class="welcome-row">
+      <div><span class="eyebrow dark">CURRENT DASHBOARD</span><h2 id="selectedName">Abdullah Alom</h2><p id="welcomeText">Your effort makes you shine!</p></div>
+      <span class="crown"><i class="fa-solid fa-crown"></i></span>
     </section>
 
-    <!-- GOOD ACTIVITIES -->
+    <section class="balance-card">
+      <div class="balance-top"><span><i class="fa-solid fa-wallet"></i> MY COIN BALANCE</span><span class="coin-illustration">🪙</span></div>
+      <div class="balance-value"><strong id="coins">0</strong><span>COINS</span></div>
+      <div class="balance-bottom"><span>Every good habit counts.</span><span class="balance-chip"><i class="fa-solid fa-sparkles"></i> Keep shining</span></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span class="stat-icon green"><i class="fa-solid fa-check"></i></span><div><strong id="goodCount">0</strong><small>Good Deeds</small></div></article>
+      <article class="stat-card"><span class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong id="badCount">0</strong><small>Bad Actions</small></div></article>
+      <article class="stat-card"><span class="stat-icon gold"><i class="fa-solid fa-trophy"></i></span><div><strong id="todayCoins">0</strong><small>Today's Coins</small></div></article>
+    </section>
+
+    <section class="panel progress-panel">
+      <div class="panel-heading"><div><span class="eyebrow dark">DAILY GOAL</span><h2>Today's Progress</h2><p>Try your best, one step at a time.</p></div><span class="progress-emoji">🚀</span></div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="progress-meta"><span id="progressText">0 good deeds completed</span><strong id="progressPercent">0%</strong></div>
+    </section>
 
     <section class="activity-section">
-
-        <h2 class="good-heading">
-            ✅ Good Activities
-            <span>+5 Coins</span>
-        </h2>
-
-        <div id="goodTasks"></div>
-
+      <div class="activity-heading"><span class="heading-icon good"><i class="fa-solid fa-heart"></i></span><div><h2>Good Activities</h2><p>Earn 5 coins for each activity</p></div><span class="reward-tag">+5 🪙</span></div>
+      <div id="goodTasks" class="task-grid"></div>
     </section>
-
-    <!-- BAD ACTIVITIES -->
 
     <section class="activity-section">
-
-        <h2 class="bad-heading">
-            ❌ Bad Activities
-            <span>-2 Coins</span>
-        </h2>
-
-        <div id="badTasks"></div>
-
+      <div class="activity-heading"><span class="heading-icon bad"><i class="fa-solid fa-circle-minus"></i></span><div><h2>Things to Improve</h2><p>Selected actions deduct 2 coins</p></div><span class="penalty-tag">−2 🪙</span></div>
+      <div id="badTasks" class="task-grid"></div>
     </section>
 
-    <!-- HISTORY -->
-
-    <section class="history-box">
-
-        <h2>📜 Activity History</h2>
-
-        <p class="history-subtitle">
-            Your recent activities
-        </p>
-
-        <div id="history"></div>
-
+    <section class="panel history-panel">
+      <div class="history-heading"><div><span class="eyebrow dark">YOUR JOURNEY</span><h2><i class="fa-solid fa-clock-rotate-left"></i> Activity History</h2><p>Recent activities for this profile</p></div><span class="history-tag">RECENT</span></div>
+      <div id="history"></div>
     </section>
 
-    <!-- RESET -->
+    <button class="reset-button" id="resetButton"><i class="fa-solid fa-rotate-left"></i> Reset This Profile's Coins & History</button>
+    <p class="privacy-note"><i class="fa-solid fa-shield-halved"></i> Each profile is saved separately on this device.</p>
+  </main>
 
-    <button class="reset-button" id="resetButton">
-        🔄 Reset This Profile
-    </button>
-
-</main>
-
-<footer>
-    <h3>🌟 Keep Doing Good Things! 🌟</h3>
-    <p>Good Habits Make a Better Future</p>
-    <p class="footer-small">Coin Reward System</p>
-</footer>
-
+  <footer><div class="footer-star">✦</div><h3>Keep Shining!</h3><p>Small Good Deeds • Big Rewards</p><span>Made with ❤️ for Abdullah & Redwana</span></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>
-
 </body>
 </html>
