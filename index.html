@@ -1,96 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10172d">
-  <title>My Reward World | Abdullah & Redwana</title>
+  <meta name="theme-color" content="#101a35">
+  <title>My Reward World | Student Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
-  <header class="hero">
-    <div class="topbar">
-      <div class="brand"><span class="brand-mark"><i class="fa-solid fa-star"></i></span> MY REWARD WORLD</div>
-      <span class="live"><i></i> DAILY TRACKER</span>
-    </div>
-    <div class="hero-copy">
-      <span class="eyebrow">A LITTLE PROGRESS EVERY DAY</span>
-      <h1>Good Habits.<br><span>Great Rewards.</span></h1>
-      <p>Celebrate every good deed and keep growing together.</p>
-    </div>
-    <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-  </header>
-
-  <main class="main">
-    <section class="choose-section">
-      <div class="section-title">
-        <div><span class="eyebrow dark">YOUR REWARD SPACE</span><h2>Choose a Champion</h2></div>
-        <span class="tiny-label">2 PROFILES</span>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-action="home">
+        <span class="brand-mark">✦</span>
+        <span><b>My Reward</b><small>WORLD</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="side-link active" data-action="home"><span>⌂</span> Overview</button>
+      <button class="side-link" data-action="reward"><span>🏆</span> Reward Center</button>
+      <div class="side-label">STUDENTS</div>
+      <button class="student-mini" data-child="abdullah">
+        <img src="images/abdullah.jpg" alt="" onerror="this.src='https://placehold.co/80x80/dae8ff/25416e?text=A'">
+        <span><b>Abdullah Alom</b><small>Student profile</small></span><i>›</i>
+      </button>
+      <button class="student-mini" data-child="redwana">
+        <img src="images/redwana.jpg" alt="" onerror="this.src='https://placehold.co/80x80/fce7ef/8b3658?text=R'">
+        <span><b>Redwana</b><small>Student profile</small></span><i>›</i>
+      </button>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span>💡</span><b>Keep learning!</b><small>Small steps make big progress.</small></div>
+        <small class="copyright">MY REWARD WORLD · 2026</small>
       </div>
-      <div class="profiles">
-        <button class="profile-card active" data-profile="abdullah" type="button">
-          <span class="profile-image"><img src="images/abdullah.jpg" alt="Abdullah Alom"><span class="online-dot"></span></span>
-          <span class="profile-info"><strong>Abdullah Alom</strong><small>Little Champion</small></span>
-          <span class="profile-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-        </button>
-        <button class="profile-card" data-profile="redwana" type="button">
-          <span class="profile-image"><img src="images/redwana.jpg" alt="Redwana"><span class="online-dot"></span></span>
-          <span class="profile-info"><strong>Redwana</strong><small>Little Champion</small></span>
-          <span class="profile-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-        </button>
-      </div>
-    </section>
+    </aside>
 
-    <section class="welcome-row">
-      <div><span class="eyebrow dark">CURRENT DASHBOARD</span><h2 id="selectedName">Abdullah Alom</h2><p id="welcomeText">Your effort makes you shine!</p></div>
-      <span class="crown"><i class="fa-solid fa-crown"></i></span>
-    </section>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="crumb">Overview</strong></div>
+        <div class="top-actions">
+          <span class="today-pill" id="todayText"></span>
+          <div class="avatar-small">✦</div>
+        </div>
+      </header>
 
-    <section class="balance-card">
-      <div class="balance-top"><span><i class="fa-solid fa-wallet"></i> MY COIN BALANCE</span><span class="coin-illustration">🪙</span></div>
-      <div class="balance-value"><strong id="coins">0</strong><span>COINS</span></div>
-      <div class="balance-bottom"><span>Every good habit counts.</span><span class="balance-chip"><i class="fa-solid fa-sparkles"></i> Keep shining</span></div>
-    </section>
+      <section class="page active-page" id="homePage">
+        <div class="welcome-row">
+          <div><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Welcome to <span>My Reward World</span></h1><p>Choose a student profile to explore their learning dashboard.</p></div>
+          <div class="welcome-art"><span>✦</span><b>LEARN</b><small>GROW · SHINE</small></div>
+        </div>
 
-    <section class="stats-grid">
-      <article class="stat-card"><span class="stat-icon green"><i class="fa-solid fa-check"></i></span><div><strong id="goodCount">0</strong><small>Good Deeds</small></div></article>
-      <article class="stat-card"><span class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong id="badCount">0</strong><small>Bad Actions</small></div></article>
-      <article class="stat-card"><span class="stat-icon gold"><i class="fa-solid fa-trophy"></i></span><div><strong id="todayCoins">0</strong><small>Today's Coins</small></div></article>
-    </section>
+        <div class="section-heading"><div><h2>Student profiles</h2><p>Select a student to open their personal dashboard.</p></div><span class="count-pill">02 STUDENTS</span></div>
+        <div class="student-grid">
+          <article class="profile-card profile-blue">
+            <div class="profile-top"><span class="profile-tag">STUDENT 01</span><span class="online-dot">● ACTIVE</span></div>
+            <img class="profile-photo" src="images/abdullah.jpg" alt="Abdullah Alom" onerror="this.src='https://placehold.co/160x160/dae8ff/25416e?text=Abdullah'">
+            <h3>Abdullah Alom</h3><p>Personal learning dashboard</p>
+            <div class="profile-stats"><div><b id="homeAbdCoins">0</b><small>Coins</small></div><div><b id="homeAbdTasks">0</b><small>Activities</small></div></div>
+            <button class="primary-btn" data-child="abdullah">Open dashboard <span>↗</span></button>
+          </article>
+          <article class="profile-card profile-pink">
+            <div class="profile-top"><span class="profile-tag">STUDENT 02</span><span class="online-dot">● ACTIVE</span></div>
+            <img class="profile-photo" src="images/redwana.jpg" alt="Redwana" onerror="this.src='https://placehold.co/160x160/fce7ef/8b3658?text=Redwana'">
+            <h3>Redwana</h3><p>Personal learning dashboard</p>
+            <div class="profile-stats"><div><b id="homeRedCoins">0</b><small>Coins</small></div><div><b id="homeRedTasks">0</b><small>Activities</small></div></div>
+            <button class="primary-btn pink-btn" data-child="redwana">Open dashboard <span>↗</span></button>
+          </article>
+        </div>
 
-    <section class="panel progress-panel">
-      <div class="panel-heading"><div><span class="eyebrow dark">DAILY GOAL</span><h2>Today's Progress</h2><p>Try your best, one step at a time.</p></div><span class="progress-emoji">🚀</span></div>
-      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
-      <div class="progress-meta"><span id="progressText">0 good deeds completed</span><strong id="progressPercent">0%</strong></div>
-    </section>
+        <div class="section-heading lower-heading"><div><h2>Quick access</h2><p>All student services in one place.</p></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-action="reward"><span class="quick-icon gold">🏆</span><b>Reward Center</b><small>Coins & activities</small><i>↗</i></button>
+          <button class="quick-card" data-child="abdullah"><span class="quick-icon blue">👨‍🎓</span><b>Abdullah</b><small>Student profile</small><i>↗</i></button>
+          <button class="quick-card" data-child="redwana"><span class="quick-icon pink">👩‍🎓</span><b>Redwana</b><small>Student profile</small><i>↗</i></button>
+        </div>
+      </section>
 
-    <section class="activity-section">
-      <div class="activity-heading"><span class="heading-icon good"><i class="fa-solid fa-heart"></i></span><div><h2>Good Activities</h2><p>Earn 5 coins for each activity</p></div><span class="reward-tag">+5 🪙</span></div>
-      <div id="goodTasks" class="task-grid"></div>
-    </section>
+      <section class="page" id="rewardPage">
+        <div class="page-title"><div><div class="eyebrow">MOTIVATION & PROGRESS</div><h1>Reward Center</h1><p>Track good habits and celebrate every achievement.</p></div><span class="big-emoji">🏆</span></div>
+        <div class="reward-student-switch" id="rewardSwitch"></div>
+        <div class="reward-overview">
+          <div class="coin-panel"><div><span class="eyebrow light">TOTAL COINS</span><h2 id="rewardCoins">0</h2><p>Keep up the great work!</p></div><div class="coin-illustration">🪙</div></div>
+          <div class="mini-stat"><span class="stat-icon">⭐</span><b id="rewardGood">0</b><small>Good activities</small></div>
+          <div class="mini-stat"><span class="stat-icon">📅</span><b id="rewardDays">0</b><small>Active days</small></div>
+        </div>
+        <div class="section-heading"><div><h2>Reward activities</h2><p>Choose an activity to add or deduct coins.</p></div></div>
+        <div class="activity-layout">
+          <div class="activity-panel"><h3>✨ Good activities <span class="earn-label">+5 coins</span></h3><div id="goodActivities" class="activity-list"></div></div>
+          <div class="activity-panel"><h3>📝 Other activities <span class="deduct-label">−2 coins</span></h3><div id="badActivities" class="activity-list"></div></div>
+        </div>
+        <div class="section-heading"><div><h2>Recent history</h2><p>Latest reward updates for this student.</p></div><button class="text-btn" id="resetReward">Reset reward data</button></div>
+        <div class="history-panel" id="rewardHistory"></div>
+      </section>
 
-    <section class="activity-section">
-      <div class="activity-heading"><span class="heading-icon bad"><i class="fa-solid fa-circle-minus"></i></span><div><h2>Things to Improve</h2><p>Selected actions deduct 2 coins</p></div><span class="penalty-tag">−2 🪙</span></div>
-      <div id="badTasks" class="task-grid"></div>
-    </section>
+      <section class="page" id="studentPage">
+        <div class="student-banner" id="studentBanner"></div>
+        <div class="section-heading menu-heading"><div><h2 id="studentMenuTitle">Student services</h2><p>Choose a service to view or manage this student's information.</p></div><button class="back-btn" data-action="home">← All students</button></div>
+        <div class="service-grid" id="serviceGrid"></div>
+      </section>
 
-    <section class="panel history-panel">
-      <div class="history-heading"><div><span class="eyebrow dark">YOUR JOURNEY</span><h2><i class="fa-solid fa-clock-rotate-left"></i> Activity History</h2><p>Recent activities for this profile</p></div><span class="history-tag">RECENT</span></div>
-      <div id="history"></div>
-    </section>
-
-    <button class="reset-button" id="resetButton"><i class="fa-solid fa-rotate-left"></i> Reset This Profile's Coins & History</button>
-    <p class="privacy-note"><i class="fa-solid fa-shield-halved"></i> Each profile is saved separately on this device.</p>
-  </main>
-
-  <footer><div class="footer-star">✦</div><h3>Keep Shining!</h3><p>Small Good Deeds • Big Rewards</p><span>Made with ❤️ for Abdullah & Redwana</span></footer>
-</div>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="script.js"></script>
+      <section class="page" id="detailPage">
+        <div class="detail-top"><button class="back-btn" id="backToServices">← Back to services</button><span class="count-pill" id="detailStudent"></span></div>
+        <div class="detail-heading"><div class="detail-icon" id="detailIcon">📚</div><div><div class="eyebrow">STUDENT WORKSPACE</div><h1 id="detailTitle">Homework</h1><p id="detailSubtitle">Student information and updates</p></div></div>
+        <div class="detail-content" id="detailContent"></div>
+      </section>
+      <footer class="footer">Made for learning <span>✦</span> My Reward World</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
 </body>
 </html>
